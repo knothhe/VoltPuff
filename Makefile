@@ -1,5 +1,5 @@
 VERSION := $(shell /usr/bin/plutil -extract version raw mygo.json)
-MYGO := go run github.com/egoist/mygo/cmd/mygo
+MYGO := go tool mygo
 # Empty uses the fixed identity in mygo.json; SIGN=- opts into ad-hoc builds.
 SIGN ?=
 SIGN_FLAG := $(if $(SIGN),-sign "$(SIGN)",)
@@ -32,6 +32,6 @@ build:
 
 release: check build
 	mkdir -p dist
-	cp 'build/darwin-universal/VoltPuff $(VERSION).dmg' 'dist/$(PREFIX).dmg'
+	cp 'build/darwin-universal/voltpuff-$(VERSION).dmg' 'dist/$(PREFIX).dmg'
 	/usr/bin/ditto -c -k --sequesterRsrc --keepParent '$(APP)' 'dist/$(PREFIX).zip'
 	cd dist && shasum -a 256 '$(PREFIX).dmg' '$(PREFIX).zip' > SHA256SUMS

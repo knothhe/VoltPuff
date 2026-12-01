@@ -16,7 +16,7 @@ import (
 	"github.com/knothhe/VoltPuff/internal/battery"
 )
 
-const version = "0.1.2"
+const version = "0.1.3"
 
 //go:embed assets/tray.png
 var trayPNG []byte
